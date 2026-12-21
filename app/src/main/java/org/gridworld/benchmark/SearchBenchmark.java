@@ -18,8 +18,29 @@ import org.gridworld.search.Transition;
 
 public final class SearchBenchmark {
 
+    // ---------------- Console Colors ----------------
+
+    private static final String RESET = "\u001B[0m";
+    private static final String RED = "\u001B[31m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String YELLOW = "\u001B[33m";
+    private static final String CYAN = "\u001B[36m";
+    private static final String GRAY = "\u001B[90m";
+    private static final String BOLD = "\u001B[1m";
+
+    // ---------------- Benchmark Configuration ----------------
+
     private static final int WARMUP_RUNS = 5;
     private static final int MEASUREMENT_RUNS = 21;
+
+    // ---------------- Display Configuration ----------------
+
+    private static final String TABLE_HEADER = String.format(Locale.ROOT,
+            "%-15s | %5s | %8s | %8s | %5s | %8s | %11s",
+            "Algorithm", "Found", "Reward", "Cost",
+            "Steps", "Expanded", "Median (ms)");
+
+    private static final String SEPARATOR = "-".repeat(TABLE_HEADER.length());
 
     private SearchBenchmark() {
     }
@@ -30,6 +51,8 @@ public final class SearchBenchmark {
 
         SearchAlgorithm backtracking = new BacktrackingSearch();
         SearchAlgorithm aStar = new AStarSearch();
+
+        System.out.println(colorize("GRIDWORLD - SEARCH BENCHMARK", BOLD + CYAN));
 
         System.out.printf("Warm-up runs: %d | Measurement runs: %d%n",
                 WARMUP_RUNS, MEASUREMENT_RUNS);
@@ -45,17 +68,16 @@ public final class SearchBenchmark {
             validateResults(first.result(), second.result());
 
             System.out.println();
-            System.out.println(scenario.title());
-
-            System.out.printf(
-                    "%-20s | %6s | %8s | %8s | %5s | %9s | %12s%n",
-                    "Algorithm", "Found", "Reward", "Cost",
-                    "Steps", "Expanded", "Median (ms)");
+            System.out.println(colorize(scenario.title(), BOLD + CYAN));
+            System.out.println(colorize(SEPARATOR, GRAY));
+            System.out.println(colorize(TABLE_HEADER, BOLD));
+            System.out.println(colorize(SEPARATOR, GRAY));
 
             printMeasurement("Backtracking", first);
             printMeasurement("A*", second);
 
-            System.out.println("Validation passed.");
+            System.out.println(colorize(SEPARATOR, GRAY));
+            System.out.println(colorize("Validation passed.", GREEN));
         }
     }
 
@@ -206,15 +228,31 @@ public final class SearchBenchmark {
             String algorithm, Measurement measurement) {
 
         SearchResult result = measurement.result();
+        boolean found = result.pathFound();
 
         System.out.printf(Locale.ROOT,
-                "%-20s | %6s | %8s | %8s | %5s | %9d | %12.4f%n",
+                "%-15s | %s | %s | %s | %s | %s | %s%n",
                 algorithm,
-                result.pathFound() ? "Yes" : "No",
-                result.pathFound() ? result.totalReward() : "N/A",
-                result.pathFound() ? result.totalCost() : "N/A",
-                result.pathFound() ? result.actions().size() : "N/A",
-                result.expandedNodes(),
-                measurement.medianNanos() / 1_000_000.0);
+                formatMetric(found ? "Yes" : "No", 5, found ? GREEN : RED),
+                formatMetric(found ? result.totalReward() : "N/A", 8,
+                        found ? GREEN : GRAY),
+                formatMetric(found ? result.totalCost() : "N/A", 8,
+                        found ? YELLOW : GRAY),
+                formatMetric(found ? result.actions().size() : "N/A", 5,
+                        found ? RESET : GRAY),
+                formatMetric(result.expandedNodes(), 8, CYAN),
+                formatMetric(String.format(Locale.ROOT, "%.4f",
+                        measurement.medianNanos() / 1_000_000.0), 11, YELLOW));
+    }
+
+    private static String formatMetric(
+            Object value, int width, String color) {
+
+        return colorize(
+                String.format(Locale.ROOT, "%" + width + "s", value), color);
+    }
+
+    private static String colorize(String value, String color) {
+        return color + value + RESET;
     }
 }
