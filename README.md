@@ -30,15 +30,15 @@ and correctly handled the unreachable goal.
 
 <div align="center">
 
-| Scenario | Backtracking (nodes) | A* (nodes) | Reduction |
-|:---|---:|---:|---:|
-| Reward maximization | 44 | 9 | 79.5% |
-| Alternative optimal paths | 125 | 20 | 84.0% |
-| Obstacle avoidance | 335 | 24 | 92.8% |
-| Unreachable goal | 143 | 18 | 87.4% |
-| Open grid | 483 | 15 | 96.9% |
-| Narrow passage | 33 | 8 | 75.8% |
-| **Total** | **1,163** | **94** | **91.9%** |
+| Scenario                  | Backtracking (nodes) | A* (nodes) | Reduction |
+| :------------------------ | -------------------: | ---------: | --------: |
+| Reward maximization       |                   44 |          9 |     79.5% |
+| Alternative optimal paths |                  125 |         20 |     84.0% |
+| Obstacle avoidance        |                  335 |         24 |     92.8% |
+| Unreachable goal          |                  143 |         18 |     87.4% |
+| Open grid                 |                  483 |         15 |     96.9% |
+| Narrow passage            |                   33 |          8 |     75.8% |
+| **Total**                 |            **1,163** |     **94** | **91.9%** |
 
 *Values represent expanded nodes. Lower is better.*
 
@@ -88,13 +88,13 @@ On Windows PowerShell, replace `./gradlew` with `.\gradlew.bat`.
 
 <div align="center">
 
-| Metric | Result |
-|---|---:|
-| JUnit tests | 183 |
-| Line coverage | 94.40% |
-| Branch coverage | 91.74% |
-| Mutation score | 99.22% (128/129) |
-| Search package mutation score | 100% (73/73) |
+| Metric                        |           Result |
+| ----------------------------- | ---------------: |
+| JUnit tests                   |              183 |
+| Line coverage                 |           94.40% |
+| Branch coverage               |           91.74% |
+| Mutation score                | 99.22% (128/129) |
+| Search package mutation score |     100% (73/73) |
 
 </div>
 
@@ -105,7 +105,20 @@ On Windows PowerShell, replace `./gradlew` with `.\gradlew.bat`.
 Mutation testing targets the domain, environment and search packages. One surviving mutant remains in redundant bounds validation.
 
 
-## Architecture
+To run the tests and generate quality reports:
+
+```bash
+# Unit and integration tests
+./gradlew :app:test
+
+# Code coverage
+./gradlew :app:jacocoTestReport
+
+# Mutation testing
+./gradlew :app:pitest
+```
+
+
 
 ## Architecture
 
