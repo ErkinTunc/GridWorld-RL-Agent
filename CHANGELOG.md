@@ -4,10 +4,14 @@ Record notable changes here. Entries under Unreleased are not a published releas
 
 ## [Unreleased]
 
+### Added
+
+- JaCoCo coverage reports and PIT mutation testing.
+- Targeted A* and Backtracking regression tests.
+- Randomized differential testing with 250 problems.
+- Automated test quality reports in GitHub Actions.
+
 ### Documentation
 
-- Drafted benchmark, architecture, algorithm, development, decision and roadmap notes.
-
-## Existing project baseline
-
-The current README describes reward-based search using Backtracking and A*, an interactive CLI, six benchmark scenarios, tests and CI. Historical release dates and changes have not been reconstructed. Consult `git log` and `git tag --list` before adding versioned entries.
+- Documented the reward-to-cost transformation and A* heuristic.
+- Updated testing instructions and quality metrics.

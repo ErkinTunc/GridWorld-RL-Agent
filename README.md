@@ -6,7 +6,7 @@ A Java agent that finds a path to a goal while maximizing rewards within a fixed
 
 Built as part of our M1 Algorithms for Problem Solving course at UCA-ISIMA.
 
-`Java 21` · `Gradle` · `JUnit Jupiter 6` · `GitHub Actions` 
+`Java 21` · `Gradle` · `JUnit Jupiter 6` · `JaCoCo` · `PIT` · `GitHub Actions`
 
 ## Demo
 
@@ -83,12 +83,36 @@ Requires Java 21. The Gradle Wrapper is included.
 
 On Windows PowerShell, replace `./gradlew` with `.\gradlew.bat`.
 
+
+## Testing
+
+<div align="center">
+
+| Metric | Result |
+|---|---:|
+| JUnit tests | 183 |
+| Line coverage | 94.25% |
+| Branch coverage | 90.87% |
+| Mutation score | 99.22% (128/129) |
+| Search package mutation score | 100% (73/73) |
+
+</div>
+
+- Unit and integration tests.
+- 250 reproducible randomized search problems.
+- Automated builds and coverage reports through GitHub Actions.
+
+Mutation testing targets the domain, environment and search packages. One surviving mutant remains in redundant bounds validation.
+
+
 ## Architecture
 
-- A shared `SearchAlgorithm` interface lets Backtracking and A* solve the same search problem.
-- The environment, scenarios, CLI and benchmark are kept separate.
-- Unit and integration tests cover the environment, search results and edge cases.
-- GitHub Actions builds and tests the project automatically.
+## Architecture
+
+- Backtracking and A* implement a shared `SearchAlgorithm` interface.
+- Rewards are transformed into positive costs to support A* search.
+- A* identifies duplicate states by position and step count.
+- Environment, search, CLI and benchmarking are separated.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/ErkinTunc/GridWorld-RL-Agent/main/docs/imgs/UMLs/svg/UML_GridWorld-v0.3.0.2.svg">

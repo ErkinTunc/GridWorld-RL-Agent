@@ -1,33 +1,69 @@
+
 # Search algorithms
 
 [Back to README](../README.md)
 
 ## Problem
 
-Find a path to the goal that maximizes collected reward within a fixed step limit. A longer path may be preferable to a shorter one. The application also reports path cost.
+Find a path that maximizes total reward within a fixed step limit.
 
-This is reward-based classical search, not reinforcement learning: the documented algorithms search a model rather than learn a policy from experience.
+Each valid move gives the agent the reward of the destination cell plus the step penalty. Cells can be revisited and their rewards collected again.
+
+The search stops when the goal is reached. Walls and other terminal cells cannot be traversed.
 
 ## Backtracking
 
-Backtracking explores candidate paths recursively and returns to an earlier decision when a branch is finished or cannot produce a valid solution. For a bounded search, it can serve as a reference implementation if all relevant branches are considered and pruning is sound.
+Backtracking recursively explores valid paths up to the step limit and retains the solution with the highest total reward.
+
+When two solutions have the same reward, the first one found is retained.
+
+It provides a reference solver for small search problems.
 
 ## A*
 
-Classical A* prioritizes nodes using path cost and a heuristic estimate. A reward-maximization variant must use a priority or bound compatible with its objective; standard shortest-path optimality guarantees cannot simply be transferred to it.
+A* minimizes path cost using the priority function:
 
-## State and correctness
+`f(n) = g(n) + h(n)`
 
-The demo contains a repeated position. Position alone is therefore not necessarily enough to identify equivalent states: remaining steps and reward history may affect future choices. Verify the actual state representation and reward collection rules before changing duplicate detection.
+To make cost minimization equivalent to reward maximization, rewards are converted into positive transition costs.
 
-The following implementation details require source inspection before this document can serve as a formal algorithm specification:
+Let:
 
-- Exact state fields, reward collection and revisit rules.
-- Objective ordering and cost tie-breaking.
-- A* priority function, heuristic bound, pruning and termination.
-- Backtracking pruning and restoration of state.
-- Expansion counting and treatment of unreachable goals.
+- `T` be the step limit.
+- `k` be the number of steps taken.
+- `M` be the maximum non-negative cell reward plus one.
+- `R` be the total reward.
+
+Each transition has a cost of `M - reward`.
+
+When the goal is reached, `(T - k) * M` is added to the cost.
+
+For any completed non-empty path:
+
+`totalCost = T * M - R`
+
+Since `T` and `M` are constant, minimizing cost is equivalent to maximizing reward.
+
+A zero-step solution has zero cost and zero reward.
+
+### Heuristic
+
+A* uses Manhattan distance. Each valid transition moves one cell and has a cost of at least one, making Manhattan distance admissible and consistent under the current reward model.
+
+### State representation
+
+A search state contains:
+
+- Current position.
+- Steps used.
+- Total accumulated reward.
+
+A* uses position and steps used as its duplicate detection key.
+
+For states with the same position and step count, the state with the lower accumulated cost is retained.
 
 ## Validation
 
-Compare reachability, reward and cost against the reference solver. Test the step boundary, obstacles, repeated positions, alternative solutions and unreachable goals. For small instances, independently enumerate valid paths to verify the optimum. See [benchmark results](benchmark.md).
+Both algorithms are checked through unit tests, integration tests, differential testing and mutation testing.
+
+See [benchmark results](benchmark.md) for the comparison of search effort and execution time.

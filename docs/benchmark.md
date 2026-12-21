@@ -25,6 +25,8 @@ A* had a lower median time in five cases. In the narrow passage, BT took 0.0160 
 - The median is the middle (11th) sorted measurement.
 - Node reduction = (BT nodes - A* nodes) / BT nodes × 100.
 - Reward, cost and reachability are checked for agreement.
+- Expanded nodes count non-goal states processed by the search, including states
+    that cannot generate successors. A* skips outdated frontier entries before counting them.
 
 Run from the repository root:
 
