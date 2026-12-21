@@ -8,6 +8,8 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    jacoco
+    id("info.solidsoft.pitest") version "1.19.0"
 }
 
 repositories {
@@ -44,4 +46,40 @@ tasks.named<Test>("test") {
 
 tasks.named<JavaExec>("run") {
     standardInput = System.`in`
+}
+
+jacoco {
+    toolVersion = "0.8.13"
+}
+
+tasks.test {
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(false)
+    }
+}
+
+pitest {
+    pitestVersion.set("1.19.4")
+    junit5PluginVersion.set("1.2.3")
+
+    targetClasses.set(setOf(
+        "org.gridworld.domain.*",
+        "org.gridworld.environment.*",
+        "org.gridworld.search.*"
+    ))
+
+    targetTests.set(setOf("org.gridworld.*"))
+
+    threads.set(4)
+
+    outputFormats.set(setOf("HTML", "XML"))
+    timestampedReports.set(false)
 }
