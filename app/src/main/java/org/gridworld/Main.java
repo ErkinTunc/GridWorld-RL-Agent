@@ -1,5 +1,6 @@
 package org.gridworld;
 
+import org.gridworld.benchmark.SearchBenchmark;
 import org.gridworld.cli.CliController;
 import org.gridworld.cli.ScenarioRunner;
 import org.gridworld.search.AStarSearch;
@@ -14,6 +15,11 @@ public class Main {
     // ---------------- Public Methods ----------------
 
     public static void main(String[] args) {
+
+        if (args.length > 0 && "--benchmark".equals(args[0])) {
+            SearchBenchmark.main(args);
+            return;
+        }
 
         ScenarioRunner runner = new ScenarioRunner(createAlgorithms());
 
