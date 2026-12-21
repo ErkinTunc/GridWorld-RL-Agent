@@ -1,0 +1,360 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1448" height="1086" viewBox="0 0 1448 1086" font-family="Arial, Liberation Sans, sans-serif" fill="#111"><defs>
+<linearGradient id="frame" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#ecf7ff"/><stop offset="1" stop-color="#ddebfa"/></linearGradient>
+<linearGradient id="tabblue" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="#d7efff"/><stop offset="1" stop-color="#afd7fb"/></linearGradient>
+<linearGradient id="blue" x1="0%" x2="90%" y1="0%" y2="100%"><stop stop-color="#c5e1fc"/><stop offset="1" stop-color="#accff4"/></linearGradient>
+<linearGradient id="green" x1="0%" x2="100%" y1="0%" y2="50%"><stop stop-color="#c9f09a"/><stop offset="1" stop-color="#b6f37f"/></linearGradient>
+<linearGradient id="neutralBody" x1="0%" x2="60%" y1="0%" y2="100%"><stop stop-color="#f2f2f2"/><stop offset="1" stop-color="#eaecee"/></linearGradient>
+<linearGradient id="warmBody" x1="0%" x2="70%" y1="0%" y2="100%"><stop stop-color="#fffdea"/><stop offset="1" stop-color="#f9f0c9"/></linearGradient>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#171b20"/></marker>
+<marker id="realize" markerWidth="13" markerHeight="13" refX="12" refY="6.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L12 6.5 L0 12Z" stroke="#171b20" fill="#fff" stroke-width="1.25"/></marker>
+<marker id="diamond" markerWidth="15" markerHeight="12" refX="7" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 6 L7 0 L14 6 L7 12Z" fill="#171b20"/></marker></defs><rect x="0" y="0" width="1448" height="1086" fill="#fff"/>
+<rect x="503" y="67" width="436" height="101" rx="15" fill="url(#frame)" stroke="#2478d8" stroke-width="1.8"/>
+<rect x="503" y="52" width="186" height="28" rx="12" fill="url(#tabblue)" stroke="#2478d8" stroke-width="1.2"/>
+<path d="M519,71 v-13 h8 l4 4 h10 v13 h-22 z" fill="#eefaff" stroke="#183848" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="550" y="72" font-size="17.6" font-weight="700" fill="#08265f">org.gridworld</text>
+<rect x="42" y="186" width="559" height="338" rx="15" fill="url(#frame)" stroke="#2478d8" stroke-width="1.8"/>
+<rect x="42" y="171" width="217" height="28" rx="12" fill="url(#tabblue)" stroke="#2478d8" stroke-width="1.2"/>
+<path d="M58,190 v-13 h8 l4 4 h10 v13 h-22 z" fill="#eefaff" stroke="#183848" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="89" y="191" font-size="17.6" font-weight="700" fill="#08265f">org.gridworld.cli</text>
+<rect x="676" y="284" width="290" height="237" rx="15" fill="url(#frame)" stroke="#2478d8" stroke-width="1.8"/>
+<rect x="676" y="269" width="251" height="28" rx="12" fill="url(#tabblue)" stroke="#2478d8" stroke-width="1.2"/>
+<path d="M692,288 v-13 h8 l4 4 h10 v13 h-22 z" fill="#eefaff" stroke="#183848" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="723" y="289" font-size="17.5" font-weight="700" fill="#08265f">org.gridworld.scenario</text>
+<rect x="1023" y="190" width="383" height="331" rx="15" fill="url(#frame)" stroke="#2478d8" stroke-width="1.8"/>
+<rect x="1023" y="175" width="293" height="28" rx="12" fill="url(#tabblue)" stroke="#2478d8" stroke-width="1.2"/>
+<path d="M1039,194 v-13 h8 l4 4 h10 v13 h-22 z" fill="#eefaff" stroke="#183848" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1070" y="195" font-size="17.5" font-weight="700" fill="#08265f">org.gridworld.benchmark</text>
+<rect x="42" y="552" width="1364" height="219" rx="15" fill="url(#frame)" stroke="#2478d8" stroke-width="1.8"/>
+<rect x="42" y="537" width="264" height="28" rx="12" fill="url(#tabblue)" stroke="#2478d8" stroke-width="1.2"/>
+<path d="M58,556 v-13 h8 l4 4 h10 v13 h-22 z" fill="#eefaff" stroke="#183848" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="89" y="557" font-size="17.6" font-weight="700" fill="#08265f">org.gridworld.search</text>
+<rect x="42" y="799" width="706" height="220" rx="15" fill="url(#frame)" stroke="#2478d8" stroke-width="1.8"/>
+<rect x="42" y="784" width="305" height="28" rx="12" fill="url(#tabblue)" stroke="#2478d8" stroke-width="1.2"/>
+<path d="M58,803 v-13 h8 l4 4 h10 v13 h-22 z" fill="#eefaff" stroke="#183848" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="89" y="804" font-size="17.6" font-weight="700" fill="#08265f">org.gridworld.environment</text>
+<rect x="784" y="800" width="622" height="219" rx="15" fill="url(#frame)" stroke="#2478d8" stroke-width="1.8"/>
+<rect x="784" y="785" width="245" height="28" rx="12" fill="url(#tabblue)" stroke="#2478d8" stroke-width="1.2"/>
+<path d="M800,804 v-13 h8 l4 4 h10 v13 h-22 z" fill="#eefaff" stroke="#183848" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="831" y="805" font-size="17.6" font-weight="700" fill="#08265f">org.gridworld.domain</text>
+<path d="M503 122 L318 122 L318 186" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="418" y="113" font-size="12" font-weight="600" text-anchor="middle">«creates»</text>
+<path d="M939 122 L1141 122 L1141 175" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="1038" y="113" font-size="12" font-weight="600" text-anchor="middle">«creates»</text>
+<path d="M751 160 L751 186 L688 186 L688 209" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="654" y="184" font-size="12" font-weight="600" text-anchor="middle">«creates»</text>
+<path d="M751 186 L816 186 L816 208" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="852" y="184" font-size="12" font-weight="600" text-anchor="middle">«creates»</text>
+<path d="M335 242 L302 242" fill="none" stroke="#171b20" stroke-width="1.5"  marker-start="url(#diamond)" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M184 302 L184 333" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M302 294 L332 294 L332 452 L375 452" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M470 326 L470 415" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M585 312 L635 312 L635 344 L713 344" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M1070 297 L1006 297 L1006 344 L945 344" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M829 360 L829 392" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="866" y="378" font-size="12" font-weight="600" text-anchor="middle">«creates»</text>
+<path d="M734 454 L628 454 L628 538 L449 538 L449 573" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3" marker-start="url(#arrow)" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M1215 365 L1215 415" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="1251" y="387" font-size="12" font-weight="600" text-anchor="middle">«creates»</text>
+<path d="M1223 491 L1223 566" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M472 606 L538 606" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M745 606 L832 606" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#diamond)" stroke-linejoin="round"/>
+<text x="780" y="600" font-size="12" font-weight="600" text-anchor="middle">1</text>
+<path d="M472 641 L522 641 L522 682 L633 682" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M1020 687 L1260 687 L1260 676" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M700 724 L700 708" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#realize)" stroke-linejoin="round"/>
+<path d="M940 724 L940 708" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#realize)" stroke-linejoin="round"/>
+<path d="M415 725 L415 821" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M294 892 L260 892" fill="none" stroke="#171b20" stroke-width="1.5" stroke-dasharray="5 3"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M567 895 L606 895" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M567 957 L768 957 L768 897 L816 897" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M1039 875 L1088 875" fill="none" stroke="#171b20" stroke-width="1.5"  marker-start="url(#diamond)" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="1064" y="868" font-size="12" font-weight="600" text-anchor="middle">1..*</text>
+<path d="M1232 875 L1269 875" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M955 922 L955 947" fill="none" stroke="#171b20" stroke-width="1.5"   marker-end="url(#arrow)" stroke-linejoin="round"/>
+<defs><clipPath id="clip_Main"><rect x="560" y="89" width="327" height="71" rx="10"/></clipPath></defs>
+<rect x="560" y="89" width="327" height="71" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_Main)">
+<rect x="560" y="89" width="327" height="23" fill="url(#blue)"/>
+<text x="723.5" y="105" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">Main</text>
+<path d="M560 112 H887" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="569" y="125" font-size="12">+ main(args: String[]): void</text>
+<text x="569" y="145" font-size="11.2">+ createAlgorithms(): Map&lt;String, SearchAlgorithm&gt;</text>
+</g>
+<defs><clipPath id="clip_CliController"><rect x="62" y="208" width="240" height="94" rx="10"/></clipPath></defs>
+<rect x="62" y="208" width="240" height="94" rx="10" fill="url(#warmBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_CliController)">
+<rect x="62" y="208" width="240" height="23" fill="url(#green)"/>
+<text x="182" y="224" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">CliController</text>
+<path d="M62 231 H302" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="71" y="244" font-size="12" >- runner: ScenarioRunner</text>
+<path d="M62 247.5 H302" stroke="#a8bac9" stroke-width=".6"/>
+<text x="71" y="260" font-size="12" >+ CliController(runner: ScenarioRunner)</text>
+<text x="71" y="274" font-size="12" >+ run(args: String[]): void</text>
+</g>
+<defs><clipPath id="clip_ScenarioRunner"><rect x="343" y="208" width="242" height="118" rx="10"/></clipPath></defs>
+<rect x="343" y="208" width="242" height="118" rx="10" fill="url(#warmBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_ScenarioRunner)">
+<rect x="343" y="208" width="242" height="23" fill="url(#green)"/>
+<text x="464" y="224" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">ScenarioRunner</text>
+<path d="M343 231 H585" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="352" y="244" font-size="11" >- algorithms: Map&lt;String, SearchAlgorithm&gt;</text>
+<path d="M343 247.5 H585" stroke="#a8bac9" stroke-width=".6"/>
+<text x="352" y="260" font-size="11" >+ ScenarioRunner(algorithms: Map&lt;String,</text>
+<text x="362" y="274" font-size="11" >SearchAlgorithm&gt;)</text>
+<text x="352" y="288" font-size="11" >+ runScenario(scenario: Scenario):</text>
+<text x="362" y="302" font-size="11" >Map&lt;String, SearchMetrics&gt;</text>
+</g>
+<defs><clipPath id="clip_ConsolePrinter"><rect x="63" y="333" width="251" height="181" rx="10"/></clipPath></defs>
+<rect x="63" y="333" width="251" height="181" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_ConsolePrinter)">
+<rect x="63" y="333" width="251" height="23" fill="url(#blue)"/>
+<text x="188.5" y="349" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">ConsolePrinter</text>
+<path d="M63 356 H314" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="72" y="368.2" font-size="11.2">+ clearScreen(): void</text>
+<text x="72" y="382.7" font-size="11.2">+ printMenu(scenarios: List&lt;Scenario&gt;): void</text>
+<text x="72" y="397.2" font-size="11.2">+ printHeader(title: String): void</text>
+<text x="72" y="411.7" font-size="11.2">+ printGrid(cells: Cell[][], start: Position,</text>
+<text x="82" y="426.2" font-size="11.2">goal: Position, path: List&lt;Position&gt;): void</text>
+<text x="72" y="440.7" font-size="11.2">+ printLegend(): void</text>
+<text x="72" y="455.2" font-size="11.2">+ printResult(algorithm: String,</text>
+<text x="82" y="469.7" font-size="11.2">metrics: SearchMetrics): void</text>
+<text x="72" y="484.2" font-size="11.2">+ printComparison(results: Map&lt;String,</text>
+<text x="82" y="498.7" font-size="11.2">SearchMetrics&gt;): void</text>
+</g>
+<defs><clipPath id="clip_SearchMetrics"><rect x="375" y="415" width="196" height="96" rx="10"/></clipPath></defs>
+<rect x="375" y="415" width="196" height="96" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_SearchMetrics)">
+<rect x="375" y="415" width="196" height="29" fill="url(#blue)"/>
+<text x="473" y="425" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="473" y="439" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">SearchMetrics</text>
+<path d="M375 444 H571" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="384" y="456.5" font-size="11.5" >+ result: SearchResult</text>
+<text x="384" y="470.5" font-size="11.5" >+ executionTimeNanos: long</text>
+<text x="384" y="484.5" font-size="11.5" >+ finalPosition: Position</text>
+<path d="M375 488 H571" stroke="#a8bac9" stroke-width=".6"/>
+<text x="384" y="500.5" font-size="11.5" >+ executionTimeMillis(): double</text>
+</g>
+<defs><clipPath id="clip_ScenarioFactory"><rect x="713" y="302" width="232" height="58" rx="10"/></clipPath></defs>
+<rect x="713" y="302" width="232" height="58" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_ScenarioFactory)">
+<rect x="713" y="302" width="232" height="23" fill="url(#blue)"/>
+<text x="829" y="318" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">ScenarioFactory</text>
+<path d="M713 325 H945" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="722" y="336.7" font-size="10.7">+ create(choice: String): Optional&lt;Scenario&gt;</text>
+<text x="722" y="350.7" font-size="10.7">+ createAll(): List&lt;Scenario&gt;</text>
+</g>
+<defs><clipPath id="clip_Scenario"><rect x="734" y="392" width="195" height="121" rx="10"/></clipPath></defs>
+<rect x="734" y="392" width="195" height="121" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_Scenario)">
+<rect x="734" y="392" width="195" height="29" fill="url(#blue)"/>
+<text x="831.5" y="402" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="831.5" y="416" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">Scenario</text>
+<path d="M734 421 H929" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="743" y="434" font-size="12" >+ title: String</text>
+<text x="743" y="448" font-size="12" >+ cells: Cell[][]</text>
+<text x="743" y="462" font-size="12" >+ start: Position</text>
+<text x="743" y="476" font-size="12" >+ goal: Position</text>
+<text x="743" y="490" font-size="12" >+ maxSteps: int</text>
+<text x="743" y="504" font-size="12" >+ stepPenalty: int</text>
+</g>
+<defs><clipPath id="clip_SearchBenchmark"><rect x="1068" y="216" width="313" height="149" rx="10"/></clipPath></defs>
+<rect x="1068" y="216" width="313" height="149" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_SearchBenchmark)">
+<rect x="1068" y="216" width="313" height="23" fill="url(#blue)"/>
+<text x="1224.5" y="232" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">SearchBenchmark</text>
+<path d="M1068 239 H1381" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="1077" y="251.1" font-size="11.1" text-decoration="underline">- WARMUP_RUNS: int = 5</text>
+<text x="1077" y="265.4" font-size="11.1" text-decoration="underline">- MEASUREMENT_RUNS: int = 21</text>
+<path d="M1068 268.9 H1381" stroke="#a8bac9" stroke-width=".6"/>
+<text x="1077" y="281.7" font-size="11.1">+ run(): void</text>
+<text x="1077" y="296" font-size="11.1">+ measure(algorithm: SearchAlgorithm,</text>
+<text x="1087" y="310.3" font-size="11.1">problem: SearchProblem): Measurement</text>
+<text x="1077" y="324.6" font-size="11.1">+ validateResults(r1: SearchResult, r2: SearchResult): void</text>
+<text x="1077" y="338.90000000000003" font-size="11.1">+ createProblem(scenario: Scenario): SearchProblem</text>
+</g>
+<defs><clipPath id="clip_Measurement"><rect x="1128" y="415" width="191" height="76" rx="10"/></clipPath></defs>
+<rect x="1128" y="415" width="191" height="76" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_Measurement)">
+<rect x="1128" y="415" width="191" height="29" fill="url(#blue)"/>
+<text x="1223.5" y="425" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="1223.5" y="439" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">Measurement</text>
+<path d="M1128 444 H1319" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="1137" y="457" font-size="12" >+ result: SearchResult</text>
+<text x="1137" y="471" font-size="12" >+ medianNanos: long</text>
+</g>
+<defs><clipPath id="clip_SearchProblem"><rect x="107" y="573" width="365" height="152" rx="10"/></clipPath></defs>
+<rect x="107" y="573" width="365" height="152" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_SearchProblem)">
+<rect x="107" y="573" width="365" height="23" fill="url(#blue)"/>
+<text x="289.5" y="589" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">SearchProblem</text>
+<path d="M107 596 H472" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="116" y="609" font-size="12" >- world: GridWorld</text>
+<text x="116" y="622.6" font-size="12" >- start: Position</text>
+<text x="116" y="636.2" font-size="12" >- goal: Position</text>
+<text x="116" y="649.8000000000001" font-size="12" >- maxSteps: int</text>
+<text x="116" y="663.4000000000001" font-size="12" >- rewardOffset: long</text>
+<path d="M107 666.9000000000001 H472" stroke="#a8bac9" stroke-width=".6"/>
+<text x="116" y="679.0000000000001" font-size="12" >+ initialState(): SearchState</text>
+<text x="116" y="692.6000000000001" font-size="12" >+ goal(): Position</text>
+<text x="116" y="706.2000000000002" font-size="12" >+ isGoal(state: SearchState): boolean</text>
+<text x="116" y="719.8000000000002" font-size="12" >+ successors(state: SearchState): List&lt;Transition&gt;</text>
+</g>
+<defs><clipPath id="clip_SearchState"><rect x="538" y="566" width="207" height="77" rx="10"/></clipPath></defs>
+<rect x="538" y="566" width="207" height="77" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_SearchState)">
+<rect x="538" y="566" width="207" height="29" fill="url(#blue)"/>
+<text x="641.5" y="576" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="641.5" y="590" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">SearchState</text>
+<path d="M538 595 H745" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="547" y="608" font-size="12" >+ position: Position</text>
+<text x="547" y="621.7" font-size="12" >+ stepsUsed: int</text>
+<text x="547" y="635.4000000000001" font-size="12" >+ totalReward: long</text>
+</g>
+<defs><clipPath id="clip_Transition"><rect x="841" y="566" width="209" height="80" rx="10"/></clipPath></defs>
+<rect x="841" y="566" width="209" height="80" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_Transition)">
+<rect x="841" y="566" width="209" height="29" fill="url(#blue)"/>
+<text x="945.5" y="576" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="945.5" y="590" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">Transition</text>
+<path d="M841 595 H1050" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="850" y="607.8" font-size="11.8" >+ state: SearchState</text>
+<text x="850" y="619.5" font-size="11.8" >+ action: Direction</text>
+<text x="850" y="631.2" font-size="11.8" >+ reward: int</text>
+<text x="850" y="642.9000000000001" font-size="11.8" >+ cost: long</text>
+</g>
+<defs><clipPath id="clip_SearchResult"><rect x="1121" y="566" width="250" height="110" rx="10"/></clipPath></defs>
+<rect x="1121" y="566" width="250" height="110" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_SearchResult)">
+<rect x="1121" y="566" width="250" height="29" fill="url(#blue)"/>
+<text x="1246" y="576" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="1246" y="590" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">SearchResult</text>
+<path d="M1121 595 H1371" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="1130" y="607.8" font-size="11.8" >+ pathFound: boolean</text>
+<text x="1130" y="620.6999999999999" font-size="11.8" >+ path: List&lt;Position&gt;</text>
+<text x="1130" y="633.5999999999999" font-size="11.8" >+ actions: List&lt;Direction&gt;</text>
+<text x="1130" y="646.4999999999999" font-size="11.8" >+ totalReward: long</text>
+<text x="1130" y="659.3999999999999" font-size="11.8" >+ totalCost: long</text>
+<text x="1130" y="672.2999999999998" font-size="11.8" >+ expandedNodes: int</text>
+</g>
+<defs><clipPath id="clip_SearchAlgorithm"><rect x="633" y="659" width="387" height="49" rx="10"/></clipPath></defs>
+<rect x="633" y="659" width="387" height="49" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_SearchAlgorithm)">
+<rect x="633" y="659" width="387" height="29" fill="url(#blue)"/>
+<text x="826.5" y="669" text-anchor="middle" font-size="9" font-weight="600">«interface»</text>
+<text x="826.5" y="683" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">SearchAlgorithm</text>
+<path d="M633 688 H1020" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="642" y="701.2" font-size="12.2" >+ search(problem: SearchProblem): SearchResult</text>
+</g>
+<defs><clipPath id="clip_BacktrackingSearch"><rect x="495" y="724" width="278" height="40" rx="10"/></clipPath></defs>
+<rect x="495" y="724" width="278" height="40" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_BacktrackingSearch)">
+<rect x="495" y="724" width="278" height="23" fill="url(#blue)"/>
+<text x="634" y="740" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">BacktrackingSearch</text>
+<path d="M495 747 H773" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="504" y="758.7" font-size="10.7" >+ search(problem: SearchProblem): SearchResult</text>
+</g>
+<defs><clipPath id="clip_AStarSearch"><rect x="840" y="724" width="276" height="40" rx="10"/></clipPath></defs>
+<rect x="840" y="724" width="276" height="40" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_AStarSearch)">
+<rect x="840" y="724" width="276" height="23" fill="url(#blue)"/>
+<text x="978" y="740" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">AStarSearch</text>
+<path d="M840 747 H1116" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="849" y="758.7" font-size="10.7" >+ search(problem: SearchProblem): SearchResult</text>
+</g>
+<defs><clipPath id="clip_Direction"><rect x="68" y="824" width="192" height="118" rx="10"/></clipPath></defs>
+<rect x="68" y="824" width="192" height="118" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_Direction)">
+<rect x="68" y="824" width="192" height="29" fill="url(#blue)"/>
+<text x="164" y="834" text-anchor="middle" font-size="9" font-weight="600">«enum»</text>
+<text x="164" y="848" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">Direction</text>
+<path d="M68 853 H260" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="77" y="864.4" font-size="10.4" >UP</text>
+<text x="77" y="878.9" font-size="10.4" >DOWN</text>
+<text x="77" y="893.4" font-size="10.4" >LEFT</text>
+<text x="77" y="907.9" font-size="10.4" >RIGHT</text>
+<path d="M68 911.4 H260" stroke="#a8bac9" stroke-width=".6"/>
+<text x="77" y="924.4" font-size="10.4" >+ moveFrom(from: Position): Position</text>
+</g>
+<defs><clipPath id="clip_GridWorld"><rect x="294" y="821" width="273" height="190" rx="10"/></clipPath></defs>
+<rect x="294" y="821" width="273" height="190" rx="10" fill="url(#warmBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_GridWorld)">
+<rect x="294" y="821" width="273" height="23" fill="url(#green)"/>
+<text x="430.5" y="837" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">GridWorld</text>
+<path d="M294 844 H567" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="303" y="855.5" font-size="10.5" >- map: GridMap</text>
+<text x="303" y="869" font-size="10.5" >- initialPosition: Position</text>
+<text x="303" y="882.5" font-size="10.5" >- currentPosition: Position</text>
+<text x="303" y="896" font-size="10.5" >- stepPenalty: int</text>
+<text x="303" y="909.5" font-size="10.5" >- isTerminal: boolean</text>
+<path d="M294 913 H567" stroke="#a8bac9" stroke-width=".6"/>
+<text x="303" y="925" font-size="10.5" >+ getMap(): GridMap</text>
+<text x="303" y="938.5" font-size="10.5" >+ position(): Position</text>
+<text x="303" y="952" font-size="10.5" >+ isWalkable(position: Position): boolean</text>
+<text x="303" y="965.5" font-size="10.5" >+ step(direction: Direction): StepResult</text>
+<text x="303" y="979" font-size="10.5" >+ reset(): void</text>
+<text x="303" y="992.5" font-size="10.5">+ preview(from: Position, direction: Direction):</text>
+<text x="315" y="1006" font-size="10.5">StepResult</text>
+</g>
+<defs><clipPath id="clip_StepResult"><rect x="606" y="850" width="128" height="89" rx="10"/></clipPath></defs>
+<rect x="606" y="850" width="128" height="89" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_StepResult)">
+<rect x="606" y="850" width="128" height="29" fill="url(#blue)"/>
+<text x="670" y="860" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="670" y="874" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">StepResult</text>
+<path d="M606 879 H734" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="615" y="890.9" font-size="10.9" >+ position: Position</text>
+<text x="615" y="905.9" font-size="10.9" >+ reward: int</text>
+<text x="615" y="920.9" font-size="10.9" >+ isTerminal: boolean</text>
+</g>
+<defs><clipPath id="clip_GridMap"><rect x="816" y="823" width="214" height="99" rx="10"/></clipPath></defs>
+<rect x="816" y="823" width="214" height="99" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_GridMap)">
+<rect x="816" y="823" width="214" height="23" fill="url(#blue)"/>
+<text x="923" y="839" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">GridMap</text>
+<path d="M816 846 H1030" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="825" y="858.4" font-size="11.4" >- cells: Cell[][]</text>
+<path d="M816 861.9 H1030" stroke="#a8bac9" stroke-width=".6"/>
+<text x="825" y="874.6" font-size="11.4" >+ isInside(pos: Position): boolean</text>
+<text x="825" y="888.8000000000001" font-size="11.4" >+ isWalkable(pos: Position): boolean</text>
+<text x="825" y="903.0000000000001" font-size="11.4" >+ getCell(pos: Position): Cell</text>
+<text x="825" y="917.2000000000002" font-size="11.4" >+ rewardUpperBound(): int</text>
+</g>
+<defs><clipPath id="clip_Cell"><rect x="1088" y="823" width="144" height="91" rx="10"/></clipPath></defs>
+<rect x="1088" y="823" width="144" height="91" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_Cell)">
+<rect x="1088" y="823" width="144" height="29" fill="url(#blue)"/>
+<text x="1160" y="833" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="1160" y="847" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">Cell</text>
+<path d="M1088 852 H1232" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="1097" y="863.7" font-size="10.7" >+ type: CellType</text>
+<text x="1097" y="877.7" font-size="10.7" >+ reward: int</text>
+<path d="M1088 881.2 H1232" stroke="#a8bac9" stroke-width=".6"/>
+<text x="1097" y="893.7" font-size="10.7" >+ isWalkable(): boolean</text>
+<text x="1097" y="907.7" font-size="10.7" >+ isTerminal(): boolean</text>
+</g>
+<defs><clipPath id="clip_CellType"><rect x="1269" y="823" width="104" height="85" rx="10"/></clipPath></defs>
+<rect x="1269" y="823" width="104" height="85" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_CellType)">
+<rect x="1269" y="823" width="104" height="29" fill="url(#blue)"/>
+<text x="1321" y="833" text-anchor="middle" font-size="9" font-weight="600">«enum»</text>
+<text x="1321" y="847" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">CellType</text>
+<path d="M1269 852 H1373" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="1278" y="864.8" font-size="11.8" >EMPTY</text>
+<text x="1278" y="880.5" font-size="11.8" >WALL</text>
+<text x="1278" y="896.2" font-size="11.8" >TERMINAL</text>
+</g>
+<defs><clipPath id="clip_Position"><rect x="864" y="947" width="153" height="60" rx="10"/></clipPath></defs>
+<rect x="864" y="947" width="153" height="60" rx="10" fill="url(#neutralBody)" stroke="#1c2a3c" stroke-width="1.5"/>
+<g clip-path="url(#clip_Position)">
+<rect x="864" y="947" width="153" height="29" fill="url(#blue)"/>
+<text x="940.5" y="957" text-anchor="middle" font-size="9" font-weight="600">«record»</text>
+<text x="940.5" y="971" text-anchor="middle" font-weight="700" font-size="15" fill="#061b3d">Position</text>
+<path d="M864 976 H1017" stroke="#88a5bc" stroke-width="0.8"/>
+<text x="873" y="988.8" font-size="11.8" >+ row: int</text>
+<text x="873" y="1002.8" font-size="11.8" >+ col: int</text>
+</g>
+
+<g><rect x="613" y="209" width="185" height="44" rx="7" stroke="#1c2a3c" stroke-width="1.5" fill="url(#neutralBody)"/><clipPath id="mini_BacktrackingSearch"><rect x="613" y="209" width="185" height="44" rx="7"/></clipPath><g clip-path="url(#mini_BacktrackingSearch)"><rect x="613" y="209" width="185" height="22" fill="url(#blue)"/><text x="705.5" y="224" font-size="13.8" font-weight="700" text-anchor="middle" fill="#061b3d">BacktrackingSearch</text><path d="M613 231 H798" stroke="#88a5bc" stroke-width=".8"/><text x="619" y="244" font-size="7.4">+ search(problem: SearchProblem): SearchResult</text></g></g>
+<g><rect x="811" y="208" width="182" height="45" rx="7" stroke="#1c2a3c" stroke-width="1.5" fill="url(#neutralBody)"/><clipPath id="mini_AStarSearch"><rect x="811" y="208" width="182" height="45" rx="7"/></clipPath><g clip-path="url(#mini_AStarSearch)"><rect x="811" y="208" width="182" height="22" fill="url(#blue)"/><text x="902" y="223" font-size="13.8" font-weight="700" text-anchor="middle" fill="#061b3d">AStarSearch</text><path d="M811 230 H993" stroke="#88a5bc" stroke-width=".8"/><text x="817" y="243" font-size="7.4">+ search(problem: SearchProblem): SearchResult</text></g></g>
+
+</svg>
