@@ -91,8 +91,8 @@ On Windows PowerShell, replace `./gradlew` with `.\gradlew.bat`.
 | Metric | Result |
 |---|---:|
 | JUnit tests | 183 |
-| Line coverage | 94.25% |
-| Branch coverage | 90.87% |
+| Line coverage | 94.40% |
+| Branch coverage | 91.74% |
 | Mutation score | 99.22% (128/129) |
 | Search package mutation score | 100% (73/73) |
 

@@ -2,7 +2,7 @@
 
 Record notable changes here. Entries under Unreleased are not a published release.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-21
 
 ### Added
 
