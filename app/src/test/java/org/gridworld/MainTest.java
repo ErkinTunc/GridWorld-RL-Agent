@@ -1,9 +1,15 @@
 package org.gridworld;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MainTest {
 
@@ -43,5 +49,32 @@ class MainTest {
     @DisplayName("Narrow passage scenario runs successfully")
     void runsNarrowPassageScenario() {
         assertDoesNotThrow(() -> Main.main(new String[] { "6" }));
+    }
+
+    // ---------------- Benchmark Tests ----------------
+
+    @Test
+    @DisplayName("Benchmark mode runs all scenarios")
+    void runsBenchmarkMode() {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream captured = new PrintStream(
+                output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(captured);
+            Main.main(new String[]{"--benchmark"});
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String text = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(text.contains("GRIDWORLD - SEARCH BENCHMARK"));
+        assertEquals(6L, text.lines()
+                .filter(line -> line.contains("Validation passed."))
+                .count());
     }
 }
