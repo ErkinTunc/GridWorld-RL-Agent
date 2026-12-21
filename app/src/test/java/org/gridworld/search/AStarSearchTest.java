@@ -30,7 +30,7 @@ class AStarSearchTest {
         // ---------------- Path Finding Tests ----------------
 
         @Test
-        @DisplayName ("A* search finds path around wall")
+        @DisplayName("A* search finds path around wall")
         void findsPathAroundWall() {
                 Position goal = new Position(2, 2);
 
@@ -52,7 +52,7 @@ class AStarSearchTest {
         }
 
         @Test
-        @DisplayName ("A* search reports when no path exists")
+        @DisplayName("A* search reports when no path exists")
         void reportsWhenNoPathExists() {
                 SearchProblem problem = createProblem(new Cell[][] {
                                 { EMPTY, WALL, TERMINAL },
@@ -67,7 +67,7 @@ class AStarSearchTest {
         }
 
         @Test
-        @DisplayName ("A* search does not route through another terminal cell")
+        @DisplayName("A* search does not route through another terminal cell")
         void doesNotRouteThroughAnotherTerminal() {
                 Position trap = new Position(0, 1);
 
@@ -86,7 +86,7 @@ class AStarSearchTest {
         }
 
         @Test
-        @DisplayName ("A* search finds path with multiple terminal cells")
+        @DisplayName("A* search finds path with multiple terminal cells")
         void returnedActionsFollowTheReturnedPath() {
                 SearchProblem problem = createProblem(new Cell[][] {
                                 { EMPTY, EMPTY },
@@ -110,7 +110,7 @@ class AStarSearchTest {
         // ---------------- Reward Tests ----------------
 
         @Test
-        @DisplayName ("A* search prefers higher reward over shorter path")
+        @DisplayName("A* search prefers higher reward over shorter path")
         void prefersHigherRewardOverShorterPath() {
                 Cell bonus = new Cell(CellType.EMPTY, 3);
                 Cell trap = new Cell(CellType.TERMINAL, -10);
@@ -167,10 +167,66 @@ class AStarSearchTest {
                 assertEquals(4L, result.totalCost());
         }
 
+        @Test
+        @DisplayName("A* counts expanded nodes correctly")
+        void countsExpandedNodesCorrectly() {
+                SearchProblem problem = createProblem(new Cell[][] {
+                                { EMPTY, EMPTY, TERMINAL }
+                }, new Position(0, 2), 2);
+
+                SearchResult result = algorithm.search(problem);
+
+                assertTrue(result.pathFound());
+                assertEquals(2, result.expandedNodes());
+        }
+
+        @Test
+        @DisplayName("A* prunes duplicate states with equal costs")
+        void prunesDuplicateStatesWithEqualCosts() {
+                SearchProblem problem = createProblem(new Cell[][] {
+                                { EMPTY, EMPTY, WALL },
+                                { EMPTY, EMPTY, WALL },
+                                { WALL, WALL, TERMINAL }
+                }, new Position(2, 2), 2);
+
+                SearchResult result = algorithm.search(problem);
+
+                assertFalse(result.pathFound());
+                assertEquals(5, result.expandedNodes());
+        }
+
+        @Test
+        @DisplayName("A* prioritizes nodes using estimated total cost")
+        void prioritizesNodesUsingEstimatedTotalCost() {
+                SearchProblem problem = createProblem(new Cell[][] {
+                                { EMPTY, EMPTY, TERMINAL },
+                                { EMPTY, WALL, WALL }
+                }, new Position(0, 2), 2);
+
+                SearchResult result = algorithm.search(problem);
+
+                assertTrue(result.pathFound());
+                assertEquals(2, result.expandedNodes());
+        }
+
+        @Test
+        @DisplayName("A* uses Manhattan distance to avoid unnecessary expansions")
+        void usesManhattanDistanceCorrectly() {
+                SearchProblem problem = createProblem(new Cell[][] {
+                                { EMPTY, EMPTY },
+                                { WALL, TERMINAL }
+                }, new Position(1, 1), 3);
+
+                SearchResult result = algorithm.search(problem);
+
+                assertTrue(result.pathFound());
+                assertEquals(2, result.expandedNodes());
+        }
+
         // ---------------- Edge Case Tests ----------------
 
         @Test
-        @DisplayName ("A* search respects max steps")
+        @DisplayName("A* search respects max steps")
         void respectsMaxSteps() {
                 SearchProblem problem = createProblem(new Cell[][] {
                                 { EMPTY, EMPTY, TERMINAL }
@@ -180,7 +236,7 @@ class AStarSearchTest {
         }
 
         @Test
-        @DisplayName ("A* search finds path when max steps is sufficient")
+        @DisplayName("A* search finds path when max steps is sufficient")
         void startEqualsGoalProducesEmptyActionSequence() {
                 SearchProblem problem = createProblem(new Cell[][] {
                                 { EMPTY }
@@ -198,7 +254,7 @@ class AStarSearchTest {
         // ---------------- State Integrity Tests ----------------
 
         @Test
-        @DisplayName ("A* search does not change world state")
+        @DisplayName("A* search does not change world state")
         void doesNotChangeWorldState() {
                 GridMap map = new GridMap(new Cell[][] {
                                 { EMPTY, TERMINAL }
@@ -216,7 +272,7 @@ class AStarSearchTest {
         // ---------------- Validation Tests ----------------
 
         @Test
-        @DisplayName ("A* search rejects null problem")
+        @DisplayName("A* search rejects null problem")
         void rejectsNullProblem() {
                 assertThrows(NullPointerException.class,
                                 () -> algorithm.search(null));
