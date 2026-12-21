@@ -42,17 +42,23 @@ public final class SearchBenchmark {
 
     private static final String SEPARATOR = "-".repeat(TABLE_HEADER.length());
 
+    // ---------------- Constructor ----------------
+
     private SearchBenchmark() {
     }
 
     // ---------------- Public Methods ----------------
 
-    public static void main(String[] args) {
+    /**
+     * Runs the benchmark for every scenario and compares both search results.
+     */
+    public static void run() {
 
         SearchAlgorithm backtracking = new BacktrackingSearch();
         SearchAlgorithm aStar = new AStarSearch();
 
-        System.out.println(colorize("GRIDWORLD - SEARCH BENCHMARK", BOLD + CYAN));
+        System.out.println(
+                colorize("GRIDWORLD - SEARCH BENCHMARK", BOLD + CYAN));
 
         System.out.printf("Warm-up runs: %d | Measurement runs: %d%n",
                 WARMUP_RUNS, MEASUREMENT_RUNS);
@@ -67,11 +73,7 @@ public final class SearchBenchmark {
 
             validateResults(first.result(), second.result());
 
-            System.out.println();
-            System.out.println(colorize(scenario.title(), BOLD + CYAN));
-            System.out.println(colorize(SEPARATOR, GRAY));
-            System.out.println(colorize(TABLE_HEADER, BOLD));
-            System.out.println(colorize(SEPARATOR, GRAY));
+            printScenarioHeader(scenario.title());
 
             printMeasurement("Backtracking", first);
             printMeasurement("A*", second);
@@ -82,7 +84,13 @@ public final class SearchBenchmark {
     }
 
     /**
-     * Measures the median search time for a deterministic algorithm.
+     * Runs the algorithm several times and calculates the median search time.
+     * Warm-up runs and result validation are not included in the measurements.
+     * All measured runs must return the same result.
+     *
+     * @param algorithm the algorithm to measure
+     * @param problem the problem used for each run
+     * @return the search result and median duration in nanoseconds
      */
     public static Measurement measure(
             SearchAlgorithm algorithm, SearchProblem problem) {
@@ -100,7 +108,9 @@ public final class SearchBenchmark {
         for (int i = 0; i < MEASUREMENT_RUNS; i++) {
 
             long startTime = System.nanoTime();
+
             results[i] = algorithm.search(problem);
+
             times[i] = System.nanoTime() - startTime;
         }
 
@@ -123,7 +133,10 @@ public final class SearchBenchmark {
     }
 
     /**
-     * Checks that two search results agree on success, reward and cost.
+     * Checks whether two algorithms agree on path existence, reward and cost.
+     * The algorithms may return different paths.
+     *
+     * @throws IllegalStateException if the results do not agree
      */
     public static void validateResults(
             SearchResult r1, SearchResult r2) {
@@ -158,6 +171,10 @@ public final class SearchBenchmark {
 
     // ---------------- Validation Helpers ----------------
 
+    /**
+     * Follows the returned path and checks the goal, reward and cost.
+     * If no path was found, checks that the failure result is empty.
+     */
     private static void validateSolution(
             SearchProblem problem, SearchResult result) {
 
@@ -170,7 +187,8 @@ public final class SearchBenchmark {
                     || result.totalReward() != 0L
                     || result.totalCost() != 0L) {
 
-                throw new IllegalStateException("Invalid failure result");
+                throw new IllegalStateException(
+                        "Invalid failure result");
             }
 
             return;
@@ -181,7 +199,8 @@ public final class SearchBenchmark {
         if (result.path().size() != result.actions().size() + 1
                 || !result.path().getFirst().equals(state.position())) {
 
-            throw new IllegalStateException("Invalid path structure");
+            throw new IllegalStateException(
+                    "Invalid path structure");
         }
 
         long cost = 0L;
@@ -203,6 +222,10 @@ public final class SearchBenchmark {
         }
     }
 
+    /**
+     * Finds the transition that matches both the action and the next position.
+     * This checks that the action list and the path describe the same move.
+     */
     private static Transition findTransition(
             SearchProblem problem,
             SearchState state,
@@ -219,10 +242,21 @@ public final class SearchBenchmark {
             }
         }
 
-        throw new IllegalStateException("Invalid transition in path");
+        throw new IllegalStateException(
+                "Invalid transition in path");
     }
 
     // ---------------- Display Helpers ----------------
+
+    private static void printScenarioHeader(String title) {
+
+        System.out.println();
+
+        System.out.println(colorize(title, BOLD + CYAN));
+        System.out.println(colorize(SEPARATOR, GRAY));
+        System.out.println(colorize(TABLE_HEADER, BOLD));
+        System.out.println(colorize(SEPARATOR, GRAY));
+    }
 
     private static void printMeasurement(
             String algorithm, Measurement measurement) {
@@ -233,7 +267,8 @@ public final class SearchBenchmark {
         System.out.printf(Locale.ROOT,
                 "%-15s | %s | %s | %s | %s | %s | %s%n",
                 algorithm,
-                formatMetric(found ? "Yes" : "No", 5, found ? GREEN : RED),
+                formatMetric(found ? "Yes" : "No", 5,
+                        found ? GREEN : RED),
                 formatMetric(found ? result.totalReward() : "N/A", 8,
                         found ? GREEN : GRAY),
                 formatMetric(found ? result.totalCost() : "N/A", 8,
@@ -242,17 +277,20 @@ public final class SearchBenchmark {
                         found ? RESET : GRAY),
                 formatMetric(result.expandedNodes(), 8, CYAN),
                 formatMetric(String.format(Locale.ROOT, "%.4f",
-                        measurement.medianNanos() / 1_000_000.0), 11, YELLOW));
+                        measurement.medianNanos() / 1_000_000.0),
+                        11, YELLOW));
     }
 
     private static String formatMetric(
             Object value, int width, String color) {
 
         return colorize(
-                String.format(Locale.ROOT, "%" + width + "s", value), color);
+                String.format(Locale.ROOT, "%" + width + "s", value),
+                color);
     }
 
     private static String colorize(String value, String color) {
+
         return color + value + RESET;
     }
 }

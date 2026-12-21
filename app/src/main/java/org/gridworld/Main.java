@@ -14,10 +14,16 @@ public class Main {
 
     // ---------------- Public Methods ----------------
 
+    /**
+     * Starts the application in interactive, scenario or benchmark mode.
+     *
+     * @param args a scenario number or {@code --benchmark}.
+     *             If empty, the interactive menu is opened.
+     */
     public static void main(String[] args) {
 
         if (args.length > 0 && "--benchmark".equals(args[0])) {
-            SearchBenchmark.main(args);
+            SearchBenchmark.run();
             return;
         }
 
