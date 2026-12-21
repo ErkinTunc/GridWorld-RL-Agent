@@ -50,11 +50,17 @@ GridWorld-RL-Agent/
 ### Windows
 
 ```powershell
-# Start the interactive menu
-.\gradlew.bat --console=plain -q :app:run
+# Interactive mode
+./gradlew --console=plain -q :app:run
 
-# Run tests
-.\gradlew.bat :app:test
+# Scenario mode
+./gradlew --console=plain -q :app:run --args="1"
+
+# Benchmark mode
+./gradlew --console=plain -q :app:run --args="--benchmark"
+
+# Tests
+./gradlew :app:test
 ```
 
 ## Roadmap
@@ -79,3 +85,5 @@ GridWorld-RL-Agent/
 - Additional scenarios.
 - Search benchmarking with warm-up runs and median execution times.
 - Performance comparison and additional tests.
+
+
