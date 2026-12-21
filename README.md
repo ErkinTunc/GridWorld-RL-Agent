@@ -1,89 +1,103 @@
-# GridWorld RL Agent
+# GridWorld: Reward-Based Search
 
-A Java implementation of a GridWorld agent using Backtracking and A* search to navigate a grid and maximize rewards within a step limit.
+[![Java CI](https://github.com/ErkinTunc/GridWorld-RL-Agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ErkinTunc/GridWorld-RL-Agent/actions/workflows/ci.yml)
 
-**Status:** v0.2.0 released — v0.3.0 in development.
+A Java agent that finds a path to a goal while maximizing rewards within a fixed step limit. Unlike a shortest-path problem, a longer path can be better if it collects extra rewards.
 
-**Tech stack:** Java 21 · Gradle · JUnit 5 · GitHub Actions
+Built as part of our M1 Algorithms for Problem Solving course at UCA-ISIMA.
 
-## Architecture
+`Java 21` · `Gradle` · `JUnit Jupiter 6` · `GitHub Actions` 
 
-The environment and search algorithms are implemented independently.
+## Demo
 
-![GridWorld UML](/docs/imgs/UML_GridWorld-v0.3.0.2.png)
+The interactive CLI displays the grid, selected path, actions, reward, cost, expanded nodes and execution time.
 
-_Planned architecture for v0.3.0._
+<div align="center">
 
-## Project structure
+![A* search result in the reward maximization scenario](docs/imgs/demo/astar-result.webp)
 
-```text
-GridWorld-RL-Agent/
-├── app/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/java/org/gridworld/
-│       │   ├── Main.java
-│       │   ├── domain/
-│       │   ├── environment/
-│       │   ├── search/
-│       │   ├── cli/
-│       │   ├── scenario/
-│       │   └── benchmark/
-│       └── test/java/org/gridworld/
-├── docs/
-├── settings.gradle.kts
-└── gradlew / gradlew.bat
-```
+</div>
 
-## Build and test
+Both Backtracking and A* find a path with a reward of 8 in this scenario, but A* expands 9 nodes instead of 44.
 
-### Linux / macOS
+## Benchmark
+
+Across six scenarios, A* expanded **91.9% fewer nodes in total**
+than Backtracking. 
+
+Both algorithms returned the same reward and cost for reachable goals 
+and correctly handled the unreachable goal.
+
+<div align="center">
+
+| Scenario | Backtracking (nodes) | A* (nodes) | Reduction |
+|:---|---:|---:|---:|
+| Reward maximization | 44 | 9 | 79.5% |
+| Alternative optimal paths | 125 | 20 | 84.0% |
+| Obstacle avoidance | 335 | 24 | 92.8% |
+| Unreachable goal | 143 | 18 | 87.4% |
+| Open grid | 483 | 15 | 96.9% |
+| Narrow passage | 33 | 8 | 75.8% |
+| **Total** | **1,163** | **94** | **91.9%** |
+
+*Values represent expanded nodes. Lower is better.*
+
+</div>
+
+A* had a lower median execution time in five of the six scenarios. 
+Backtracking was slightly faster in the narrow passage scenario.
+
+<details>
+<summary><b>View benchmark output</b></summary>
+
+<br>
+
+![Benchmark results — Part 1](docs/imgs/demo/benchmark-part1.webp)
+
+![Benchmark results — Part 2](docs/imgs/demo/benchmark-part2.webp)
+
+</details>
+
+<sub>5 warm-up runs and 21 measurement runs per scenario. Execution times are reported as medians.</sub>
+
+[Full benchmark results and methodology](docs/benchmark.md)
+
+
+## Run locally
+
+Requires Java 21. The Gradle Wrapper is included.
 
 ```bash
-# Start the interactive menu
-./gradlew --console=plain -q :app:run
-
-# Run tests
-./gradlew :app:test
-```
-
-### Windows
-
-```powershell
 # Interactive mode
 ./gradlew --console=plain -q :app:run
 
-# Scenario mode
+# Run a single scenario
 ./gradlew --console=plain -q :app:run --args="1"
 
-# Benchmark mode
+# Benchmark all scenarios
 ./gradlew --console=plain -q :app:run --args="--benchmark"
 
-# Tests
-./gradlew :app:test
+# Build and test
+./gradlew clean build
 ```
 
-## Roadmap
+On Windows PowerShell, replace `./gradlew` with `.\gradlew.bat`.
 
-### v0.1.0 — GridWorld Foundation
+## Architecture
 
-- Grid, cells and environment.
-- Movement and reward rules.
-- Unit tests.
+- A shared `SearchAlgorithm` interface lets Backtracking and A* solve the same search problem.
+- The environment, scenarios, CLI and benchmark are kept separate.
+- Unit and integration tests cover the environment, search results and edge cases.
+- GitHub Actions builds and tests the project automatically.
 
-### v0.2.0 — Intelligent Agent
+<p align="center">
+  <a href="docs/imgs/UMLs/svg/UML_GridWorld-v0.3.0.2.svg">
+    <img src="docs/imgs/UMLs/svg/UML_GridWorld-v0.3.0.2.svg" alt="GridWorld UML class diagram" width="900">
+  </a>
+</p>
 
-- Backtracking and A* search.
-- Bounded reward maximization.
-- Interactive CLI with four scenarios.
-- Execution time and expanded nodes.
-- 153 passing tests.
+## Team
+- [Jean-Baptiste Largeron](https://github.com/Veetel): A* implementation, search architecture, state transitions and successor generation, search tests and Javadoc.
+- [Erkin Tunc](https://github.com/ErkinTunc): GridWorld environment and reward model, Backtracking implementation, CLI, benchmark, Gradle/CI, integration tests and UML.
 
-### v0.3.0 — Evaluation & Optimization (in progress)
-
-- CLI and scenario refactoring.
-- Additional scenarios.
-- Search benchmarking with warm-up runs and median execution times.
-- Performance comparison and additional tests.
-
-
+Both contributed to the search model and its validation.
