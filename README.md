@@ -91,13 +91,27 @@ On Windows PowerShell, replace `./gradlew` with `.\gradlew.bat`.
 - GitHub Actions builds and tests the project automatically.
 
 <p align="center">
-  <a href="docs/imgs/UMLs/svg/UML_GridWorld-v0.3.0.2.svg">
-    <img src="docs/imgs/UMLs/svg/UML_GridWorld-v0.3.0.2.svg" alt="GridWorld UML class diagram" width="900">
+  <a href="https://raw.githubusercontent.com/ErkinTunc/GridWorld-RL-Agent/main/docs/imgs/UMLs/svg/UML_GridWorld-v0.3.0.2.svg">
+    <img src="docs/imgs/UMLs/UML_GridWorld-v0.3.0.2.png" alt="GridWorld UML class diagram" width="900">
   </a>
+  <br>
+  <sub>Click the diagram to view it in full resolution.</sub>
 </p>
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Search algorithms](docs/algorithms.md)
+- [Benchmark results](docs/benchmark.md)
+- [Design decisions](docs/decisions.md)
+- [Development guide](docs/development.md)
+- [Roadmap](docs/roadmap.md)
+- [Changelog](CHANGELOG.md)
+
 
 ## Team
 - [Jean-Baptiste Largeron](https://github.com/Veetel): A* implementation, search architecture, state transitions and successor generation, search tests and Javadoc.
 - [Erkin Tunc](https://github.com/ErkinTunc): GridWorld environment and reward model, Backtracking implementation, CLI, benchmark, Gradle/CI, integration tests and UML.
 
 Both contributed to the search model and its validation.
+
